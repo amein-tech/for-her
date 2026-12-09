@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Someone Special ❤️</title>
+
+<style>
+
+* {
+
+  margin: 0;
+
+  padding: 0;
+
+  box-sizing: border-box;
+
+}
+
+body {
+
+  background: radial-gradient(circle, #24112f, #050510 75%);
+
+  color: white;
+
+  font-family: Arial, sans-serif;
+
+  overflow: hidden;
+
+  min-height: 100vh;
+
+}
+
+h1 {
+
+  position: absolute;
+
+  top: 7%;
+
+  width: 100%;
+
+  text-align: center;
+
+  color: #ffb6d5;
+
+  font-size: clamp(25px, 5vw, 42px);
+
+  text-shadow: 0 0 20px #ff1493;
+
+  z-index: 10;
+
+}
+
+.subtitle {
+
+  position: absolute;
+
+  top: 16%;
+
+  width: 100%;
+
+  text-align: center;
+
+  color: #fff;
+
+  z-index: 10;
+
+}
+
+#gallery {
+
+  position: absolute;
+
+  inset: 0;
+
+  perspective: 1000px;
+
+  transform-style: preserve-3d;
+
+}
+
+.card {
+
+  position: absolute;
+
+  left: 50%;
+
+  top: 50%;
+
+  width: 180px;
+
+  height: 230px;
+
+  padding: 8px;
+
+  background: white;
+
+  border-radius: 12px;
+
+  box-shadow: 0 0 25px #ff69b4;
+
+  transform: translate(-50%, -50%) scale(0);
+
+  opacity: 0;
+
+  animation: popOut 1.5s forwards, float 4s ease-in-out infinite;
+
+}
+
+.card img,
+
+.card video {
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  border-radius: 7px;
+
+}
+
+@keyframes popOut {
+
+  0% {
+
+    transform: translate(-50%, -50%) scale(0);
+
+    opacity: 0;
+
+  }
+
+  70% {
+
+    opacity: 1;
+
+  }
+
+  100% {
+
+    transform:
+
+      translate(calc(-50% + var(--x)),
+
+                calc(-50% + var(--y)))
+
+      rotate(var(--r)) scale(1);
+
+    opacity: 1;
+
+  }
+
+}
+
+@keyframes float {
+
+  0%, 100% {
+
+    margin-top: 0;
+
+  }
+
+  50% {
+
+    margin-top: -18px;
+
+  }
+
+}
+
+.heart {
+
+  position: absolute;
+
+  color: #ff69b4;
+
+  font-size: 20px;
+
+  animation: rise 6s linear infinite;
+
+  pointer-events: none;
+
+}
+
+@keyframes rise {
+
+  from {
+
+    transform: translateY(100vh) rotate(0);
+
+    opacity: 0;
+
+  }
+
+  to {
+
+    transform: translateY(-100px) rotate(360deg);
+
+    opacity: 1;
+
+  }
+
+}
+
+.controls {
+
+  position: absolute;
+
+  bottom: 25px;
+
+  width: 100%;
+
+  text-align: center;
+
+  z-index: 20;
+
+}
+
+button, label {
+
+  background: #ff4f9a;
+
+  color: white;
+
+  border: none;
+
+  padding: 12px 20px;
+
+  border-radius: 25px;
+
+  cursor: pointer;
+
+  font-size: 14px;
+
+  margin: 5px;
+
+}
+
+input {
+
+  display: none;
+
+}
+
+@media(max-width: 600px) {
+
+  .card {
+
+    width: 125px;
+
+    height: 165px;
+
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>For Someone Special ❤️</h1>
+
+<p class="subtitle">Every picture tells a beautiful story ✨</p>
+
+<div id="gallery"></div>
+
+<div class="controls">
+
+  <label for="media">Add Her Pictures & Videos ❤️</label>
+
+  <input type="file" id="media" accept="image/*,video/*" multiple>
+
+  <button onclick="replay()">Replay Animation ✨</button>
+
+</div>
+
+<script>
+
+const gallery = document.getElementById("gallery");
+
+const mediaInput = document.getElementById("media");
+
+let selectedMedia = [];
+
+mediaInput.addEventListener("change", (event) => {
+
+  selectedMedia = Array.from(event.target.files);
+
+  showGallery();
+
+});
+
+function showGallery() {
+
+  gallery.innerHTML = "";
+
+  if (!selectedMedia.length) {
+
+    return;
+
+  }
+
+  selectedMedia.forEach((file, index) => {
+
+    const card = document.createElement("div");
+
+    card.className = "card";
+
+    const mediaURL = URL.createObjectURL(file);
+
+    let media;
+
+    if (file.type.startsWith("video/")) {
+
+      media = document.createElement("video");
+
+      media.src = mediaURL;
+
+      media.autoplay = true;
+
+      media.loop = true;
+
+      media.muted = true;
+
+      media.playsInline = true;
+
+    } else {
+
+      media = document.createElement("img");
+
+      media.src = mediaURL;
+
+    }
+
+    card.appendChild(media);
+
+    const angle = (index / selectedMedia.length) * Math.PI * 2;
+
+    const radius = Math.min(300, window.innerWidth * 0.35);
+
+    const x = Math.cos(angle) * radius;
+
+    const y = Math.sin(angle) * radius * 0.65;
+
+    const rotation = Math.random() * 20 - 10;
+
+    card.style.setProperty("--x", `${x}px`);
+
+    card.style.setProperty("--y", `${y}px`);
+
+    card.style.setProperty("--r", `${rotation}deg`);
+
+    card.style.animationDelay = `${index * 0.25}s, ${index * 0.25 + 1.5}s`;
+
+    gallery.appendChild(card);
+
+  });
+
+}
+
+function replay() {
+
+  showGallery();
+
+}
+
+function createHearts() {
+
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+
+  heart.innerHTML = "♥";
+
+  heart.style.left = Math.random() * 100 + "vw";
+
+  heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 9000);
+
+}
+
+setInterval(createHearts, 400);
+
+</script>
+
+</body>
+
+</html>
